@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Misja Poznań – Tajemnica Koziołków i Muzycznego Zegara</title>
-<meta name="description" content="Interaktywna misja dla uczniów klasy 4: uratuj zegar na poznańskim Ratuszu, poznaj folklor Wielkopolski i odnajdź zaginioną piosenkę.">
+<meta name="description" content="Interaktywna misja dla uczniów klasy 4: uratuj zegar na poznańskim Ratuszu, poznaj folklor Wielkopolski, zaśpiewaj i zatańcz „Kozę” z Regionu Kozła.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -250,37 +250,37 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 .dance-stage .notes{position:absolute;inset:0;pointer-events:none}
 .dance-stage .notes span{position:absolute;bottom:-40px;font-size:2rem;animation:floatUp 3s linear forwards}
 
-/* tree */
-.tree{position:relative;height:420px;width:min(560px,100%);margin:auto}
-.crown{position:absolute;left:50%;top:0;transform:translateX(-50%);width:100%;height:340px;
-  background:radial-gradient(circle at 30% 45%,#3fae5a 0 26%,transparent 27%),radial-gradient(circle at 70% 45%,#3fae5a 0 26%,transparent 27%),
-  radial-gradient(circle at 50% 30%,#4cc068 0 30%,transparent 31%),radial-gradient(circle at 50% 62%,#2f9a4b 0 30%,transparent 31%),
-  radial-gradient(circle at 20% 65%,#2f9a4b 0 18%,transparent 19%),radial-gradient(circle at 80% 65%,#2f9a4b 0 18%,transparent 19%);
-  filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
-.trunk{position:absolute;left:50%;bottom:0;width:60px;height:140px;transform:translateX(-50%);background:linear-gradient(90deg,#6b3f1d,#8b5a2b,#6b3f1d);border-radius:10px 10px 4px 4px}
-.leaf{position:absolute;font-size:2.6rem;transform:translate(-50%,-50%);transition:transform .2s;z-index:2}
-.leaf:hover{transform:translate(-50%,-50%) scale(1.2) rotate(-10deg)}
-.leaf.gone{animation:leafAway .8s forwards;pointer-events:none}
-.apple{position:absolute;transform:translate(-50%,-50%);font-size:2.4rem;z-index:1;animation:pop .4s}
-.apple.picked{animation:toBasket .7s forwards}
-.basket{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px;padding:12px;border-radius:18px;background:rgba(139,90,43,.25);border:2px dashed #b07a45;margin-top:12px}
-.chip{padding:.55em 1em;border-radius:999px;background:linear-gradient(135deg,#ff8a8a,var(--red));color:#fff;font:600 1.15rem 'Fredoka';box-shadow:0 5px 0 #8d1215;animation:pop .35s;transition:.15s}
-.chip:hover{transform:translateY(-2px)}
-.chip.used{opacity:.25;pointer-events:none}
-.chip.wrong{animation:shake .4s}
-.verse{min-height:120px;border-radius:18px;background:#f6ecd2;color:#3b2a14;padding:18px;font:600 1.6rem 'Fredoka';display:flex;flex-wrap:wrap;gap:.4em;align-items:center;justify-content:center;margin:14px 0;
-  box-shadow:inset 0 0 40px rgba(150,100,30,.25)}
-.verse .ph{color:#b9a27a}
-.verse span.w{animation:pop .35s}
-
-/* sing */
-.lyrics{font:600 clamp(1.8rem,4vw,3rem) 'Fredoka';text-align:center;line-height:1.5;margin:10px 0}
-.lyrics .apple-word{color:var(--red2);display:inline-block}
-.lyrics .apple-word.spin{animation:spinOnce 1s}
-.lyrics .apple-word::after{content:" 🔄";font-size:.6em}
-.clap{font-size:4rem;text-align:center;transition:transform .1s}
-.clap.beat{transform:scale(1.35)}
-.legend-box{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:8px;font-weight:800;color:var(--muted)}
+/* sing + dance: „Koza” */
+a.btn{text-decoration:none}
+.song{background:#f6ecd2;color:#3b2a14;border-radius:18px;padding:16px 20px;font:600 clamp(1.3rem,2.4vw,1.9rem) 'Fredoka';line-height:1.55;text-align:center;
+  box-shadow:inset 0 0 40px rgba(150,100,30,.25),0 10px 25px rgba(0,0,0,.3)}
+.song .ln{display:block;border-radius:10px;padding:0 .3em;transition:.25s}
+.song.learn .ln{opacity:.45}
+.song.learn .ln.on{opacity:1;background:#ffe08a;transform:scale(1.04)}
+.song.learn.all .ln{opacity:1}
+.song .g{color:#a1121a;white-space:nowrap}
+.song .g::after{content:" " attr(data-g);font-size:.75em}
+.legend-box{display:flex;gap:10px 18px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-weight:800;color:var(--muted)}
+.video-wrap{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 4px rgba(247,201,72,.4),var(--shadow)}
+.video-wrap iframe,.video-wrap #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;line-height:1.5;
+  background:linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b);font-size:1.1rem;z-index:2}
+.video-msg .btn{margin-top:12px}
+.video-msg .big{font-size:4.5rem;line-height:1}
+.video-msg.folk .big{animation:dance .45s ease-in-out infinite alternate;display:inline-block}
+.freeze-ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:3;
+  background:linear-gradient(135deg,rgba(75,85,99,.94),rgba(156,163,175,.94));opacity:0;pointer-events:none;transition:opacity .25s}
+.video-wrap.freeze .freeze-ov{opacity:1}
+.freeze-ov .cmd{font:700 clamp(2rem,4.5vw,3.4rem) 'Fredoka';text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.freeze-ov .sub{font-weight:800;font-size:1.1rem}
+.moves{display:grid;gap:10px;margin-top:14px}
+.move{display:flex;gap:12px;align-items:center;text-align:left;padding:.7em 1em;border-radius:14px;background:rgba(255,255,255,.07);border:2px solid var(--glass-b);font-size:1.05rem;line-height:1.35;transition:.2s}
+.move .ico{font-size:2rem}
+.move b{color:var(--gold2)}
+.move.on{border-color:var(--gold);background:rgba(247,201,72,.16);transform:scale(1.02)}
+.move.on .ico{animation:dance .45s ease-in-out infinite alternate;display:inline-block}
+.switch{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--gold)}
 
 /* reward */
 .reward{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,8,22,.82);backdrop-filter:blur(6px);animation:fadeIn .3s}
@@ -389,7 +389,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 const LOCS = [
   {name:'Wieża Ratuszowa', icon:'⏰', x:52, y:22, item:{icon:'⚙️', name:'Złota zębatka'}},
   {name:'Stary Rynek',     icon:'💃', x:43, y:66, item:{icon:'🎻', name:'Zaczarowana nuta'}},
-  {name:'Ogród Owocowy',   icon:'🍎', x:86, y:76, item:{icon:'🍎', name:'Czerwone jabłuszko'}},
+  {name:'Scena Koźlarzy',  icon:'🎤', x:86, y:76, item:{icon:'🔔', name:'Dzwoneczek kozy'}},
   {name:'Balkon Koziołków',icon:'🐐', x:60, y:46, item:{icon:'🏅', name:'Pieczęć Super-Detektywa'}},
 ];
 const KEY = 'misja-poznan-v1';
@@ -777,39 +777,6 @@ const L2 = {
       {q:'Jak nazywają się wielkopolskie dudy?', o:['🎺 Trąbka','🐐 Kozioł','🎸 Gitara'], a:1},
       {q:'Który taniec tańczono w Wielkopolsce?', o:['🕺 Breakdance','💃 Obertas','🩰 Balet'], a:1},
     ]),
-    // 3. taniec – zamrażanie
-    p=>{
-      const ROUNDS=5; let round=0, timers=[], running=false;
-      p.innerHTML=`<h3>💃 Taniec i kamienne koziołki</h3>
-        <p class="story">Gdy gra <b>muzyka</b> – tańczcie lekkim krokiem w miejscu, podrygując w rytm ludowej melodii! Gdy muzyka <b>ucichnie</b> – zamieńcie się w <b>kamienne koziołki</b> na Ratuszu i nie ruszajcie się!</p>
-        <div class="round-dots" style="margin-top:14px" id="rd">${Array.from({length:ROUNDS},(_,k)=>`<span>${k+1}</span>`).join('')}</div>
-        <div class="dance-stage idle" id="ds"><div class="notes" id="notes"></div><div><div class="who" id="who">🎻</div><div class="cmd" id="cmd">Gotowi?</div><div class="sub" id="sub">Wstańcie z miejsc!</div></div></div>
-        <div class="actions" style="justify-content:center"><button class="btn red" id="dGo">▶ Start potańcówki</button>${skipLink()}</div>
-        ${teacherNote('Muzyka zatrzymuje się w losowych momentach (5 rund). Nauczyciel obserwuje, kto „zamarł” jak kamienny koziołek. Melodia jest stylizowana na szybki ludowy taniec w metrum 3/4 z burdonem dud (kozła).')}`;
-      bindSkip(p);
-      const ds=$('#ds');
-      let noteIv;
-      function spawnNotes(){ const n=$('#notes'); const s=el('span',{style:`left:${Math.random()*95}%`},['🎵','🎶','🎼'][Math.floor(Math.random()*3)]); n.appendChild(s); setTimeout(()=>s.remove(),3000); }
-      function dance(){
-        ds.className='dance-stage dancing'; $('#who').textContent=['💃','🕺','👯'][round%3]; $('#cmd').textContent='TAŃCZCIE!'; $('#sub').textContent='Lekki krok w miejscu, w rytm muzyki';
-        document.querySelectorAll('#rd span').forEach((s,k)=>s.className=k<round?'ok':k===round?'on':'');
-        folkStart(); noteIv=setInterval(spawnNotes,350);
-        timers.push(setTimeout(freeze, 4500+Math.random()*5000));
-      }
-      function freeze(){
-        folkStop(); clearInterval(noteIv);
-        ds.className='dance-stage freeze'; $('#who').textContent='🗿🐐'; $('#cmd').textContent='ZAMRÓŹCIE SIĘ!'; $('#sub').textContent='Jesteście kamiennymi koziołkami…';
-        knock(0,500,.8);
-        timers.push(setTimeout(()=>{
-          round++;
-          if(round>=ROUNDS){ document.querySelectorAll('#rd span').forEach(s=>s.className='ok'); ds.className='dance-stage idle'; $('#who').textContent='🏆'; $('#cmd').textContent='Wspaniała potańcówka!'; $('#sub').textContent='Poznaliście brzmienie i tempo muzyki ludowej';
-            addStar(2); jingle(); confetti(80); $('#dGo').className='btn green'; $('#dGo').textContent='Dalej ➜'; $('#dGo').disabled=false; $('#dGo').onclick=next; }
-          else dance();
-        }, 3000+Math.random()*1500));
-      }
-      $('#dGo').onclick=()=>{ if(running) return; running=true; $('#dGo').disabled=true; dance(); };
-      L.cleanup.push(()=>{ timers.forEach(clearTimeout); clearInterval(noteIv); });
-    }
   ]
 };
 
@@ -846,82 +813,175 @@ function quizStep(p, title, Q, onDone){
 }
 
 /* =========================================================
-   POZIOM 3 – Ogród Owocowy
+   POZIOM 3 – Scena Koźlarzy: śpiew + taniec „Koza”
+   (film: „Tańce Regionu Kozła – Koza”, RZPiT im. Tomka Spychały
+    z Dąbrówki Wielkopolskiej, kanał Zbąszyńskie Centrum Kultury)
 ========================================================= */
-const VERSE=['Czerwone','jabłuszko','przekrojone','na krzyż,','czemu ty,','dziewczyno,','krzywo','na mnie','patrzysz?'];
+const YT_ID='JLywU0f-UO0';
+const YT_URL='https://www.youtube.com/watch?v='+YT_ID;
+// Tekst przyśpiewki w gwarze Regionu Kozła – w razie potrzeby popraw tutaj (zgodnie z nagraniem).
+const SONG=[
+  'Naszo <span class="g" data-g="🤘">kuoza</span> <span class="g" data-g="🐐">meczy</span>,',
+  'buo jum buolum <span class="g" data-g="🙌">plecy</span>!',
+  'Naszo <span class="g" data-g="🤘">kuoza</span> <span class="g" data-g="🐐">meczała</span>,',
+  'buo po <span class="g" data-g="🙌">plecach</span> duostała!'
+];
+const songHtml=(id,cls='')=>`<div class="song ${cls}" id="${id}">${SONG.map((l,k)=>`<span class="ln" data-k="${k}">${l}</span>`).join('')}</div>`;
+const GEST_LEGEND=`<div class="legend-box"><span>🤘 kuoza = rogi z palców nad głową</span><span>🐐 meczy = „meee!” i kiwnięcie głową</span><span>🙌 plecy = dłonie na plecy</span></div>`;
+let ytApi=null;
+function loadYT(){
+  if(ytApi) return ytApi;
+  ytApi=new Promise((res,rej)=>{
+    if(window.YT && YT.Player) return res(YT);
+    const prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{ prev&&prev(); res(YT); };
+    const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api';
+    s.onerror=()=>{ ytApi=null; rej(); };
+    document.head.appendChild(s);
+  });
+  return ytApi;
+}
 const L3 = {
-  reward:'Zaginiona piosenka odnaleziona! W Dzienniku ląduje <b>Czerwone jabłuszko</b> 🍎. Została już tylko jedna tajemnica…',
+  reward:'Scena znów tętni życiem! Zaśpiewaliście i zatańczyliście „Kozę” jak prawdziwi koźlarze. Do Dziennika trafia <b>Dzwoneczek kozy</b> 🔔. Została już tylko jedna tajemnica…',
   steps:[
-    // 1. zbieranie jabłek
+    // 1. nauka przyśpiewki – echo
     p=>{
-      const leaves=[[22,38],[35,22],[50,14],[65,22],[78,38],[30,55],[45,42],[60,48],[72,60],[40,68],[56,70],[18,62],[84,58],[50,30]];
-      const appleIdx=[0,2,4,6,7,9,10,11,12]; // 9 jabłek
-      const order=[...VERSE].sort(()=>Math.random()-.5);
-      let found=0;
+      let line=-1;
       p.innerHTML=`<div class="row" style="align-items:flex-start">
-        <div class="col"><h3>🌳 Historyczny ogród</h3>
-        <p class="story">Ostatnia zagadka zaprowadziła was do starego ogrodu pełnego owoców. Słowa zaginionej piosenki, którą dawniej śpiewano w poznańskich domach, ukryły się w <b>jabłkach</b>! Odsuwajcie liście 🍃 i zbierajcie jabłka.</p>
-        <div class="feedback" id="fb">Znalezione jabłka: 0 / ${appleIdx.length}</div>
-        <div class="basket" id="basket"><span style="opacity:.6">🧺 koszyk</span></div>
-        <div class="actions"><button class="btn hidden" id="go">Ułóżmy piosenkę! ➜</button></div></div>
-        <div class="col"><div class="tree" id="tree"><div class="crown"></div><div class="trunk"></div></div></div></div>
-        ${teacherNote('Uczniowie mogą podchodzić kolejno do tablicy i odsłaniać liście. W 9 z 14 liści ukryte są jabłka ze słowami pierwszej zwrotki piosenki „Czerwone jabłuszko”.')}`;
-      const tree=$('#tree'); let ai=0;
-      leaves.forEach(([x,y],k)=>{
-        const hasApple=appleIdx.includes(k);
-        const word = hasApple ? order[ai++] : null;
-        if(hasApple){ const a=el('div',{class:'apple',style:`left:${x}%;top:${y*0.8}%;display:none`},'🍎'); a.dataset.word=word; tree.appendChild(a); }
-        const lf=el('button',{class:'leaf',style:`left:${x}%;top:${y*0.8}%`,'aria-label':'liść'},'🍃');
-        lf.onclick=()=>{
-          lf.classList.add('gone'); tone(mtof(88+Math.random()*5),0,.08,'triangle',.08);
-          const a=[...tree.querySelectorAll('.apple')].find(ap=>ap.style.left===lf.style.left && ap.style.top===lf.style.top);
-          if(a){ a.style.display='block'; setTimeout(()=>{ a.classList.add('picked'); tone(mtof(79),0,.2,'triangle',.2); tone(mtof(84),.1,.3,'triangle',.2);
-              const b=$('#basket'); if(found===0) b.innerHTML=''; b.appendChild(el('span',{class:'chip'},'🍎 '+a.dataset.word)); found++;
-              $('#fb').textContent=`Znalezione jabłka: ${found} / ${appleIdx.length}`;
-              if(found===appleIdx.length){ $('#fb').className='feedback good'; $('#fb').textContent='Wszystkie jabłka zebrane! 🧺⭐'; addStar(); jingle(); $('#go').classList.remove('hidden'); }
-            },500); }
-          else { toast('🐛 Tylko gąsienica… szukajcie dalej!'); }
-        };
-        tree.appendChild(lf);
-      });
+        <div class="col">
+          <h3>🎤 Scena Koźlarzy</h3>
+          <p class="story">Mgła rozwiała się nad sceną, na której dawniej bawili się <b>koźlarze</b> – muzykanci grający na dudach zwanych <b>kozłem</b> 🐐. W <b>Regionie Kozła</b> (okolice Zbąszynia w Wielkopolsce) do dziś tańczy się wesoły taniec <b>„Koza”</b>, a tancerze śpiewają do niego zabawną przyśpiewkę.<br><br>
+          Najpierw nauczcie się słów! Nauczyciel śpiewa wers – wy powtarzacie jak <b>echo</b>, razem z gestami.</p>
+          ${GEST_LEGEND}
+        </div>
+        <div class="col">
+          ${songHtml('song','learn')}
+          <div class="feedback" id="fb"></div>
+          <div class="actions" style="justify-content:center;margin-top:10px"><button class="btn" id="ln">▶ Pierwszy wers</button><button class="btn green hidden" id="go">Na scenę – śpiewamy i tańczymy! ➜</button></div>
+        </div></div>
+        ${teacherNote('Przyśpiewka jest w gwarze Regionu Kozła („kuoza” = koza, „buo” = bo, „duostała” = dostała). Nauczyciel śpiewa wers, klasa powtarza z gestami. Przed lekcją warto odsłuchać film i w razie potrzeby poprawić tekst w pliku (stała SONG w kodzie gry).')}`;
+      const lines=[...p.querySelectorAll('#song .ln')];
+      $('#ln').onclick=()=>{
+        line++;
+        if(line<lines.length){
+          lines.forEach((l,k)=>l.classList.toggle('on',k===line));
+          tone(mtof([67,69,71,72][line]),0,.3,'triangle',.18);
+          $('#fb').className='feedback'; $('#fb').textContent=`Wers ${line+1} z ${lines.length}: śpiewa nauczyciel, potem cała klasa 🔁`;
+          $('#ln').textContent= line<lines.length-1 ? 'Następny wers ➜' : '🎶 Teraz całość razem!';
+        } else {
+          lines.forEach(l=>l.classList.remove('on')); $('#song').classList.add('all');
+          $('#fb').className='feedback good'; $('#fb').textContent='Przyśpiewka opanowana! ⭐';
+          addStar(); jingle(); $('#ln').classList.add('hidden'); $('#go').classList.remove('hidden');
+        }
+      };
       $('#go').onclick=next;
     },
-    // 2. układanie zwrotki
+    // 2. śpiew + taniec do filmu, z „kamiennymi koziołkami”
     p=>{
-      const shuffled=VERSE.map((w,i)=>({w,i})).sort(()=>Math.random()-.5);
-      let pos=0;
-      p.innerHTML=`<h3>🧩 Ułóżcie zaginioną piosenkę</h3>
-        <p class="story">Klikajcie słowa w odpowiedniej kolejności. Podpowiedź: piosenka zaczyna się od koloru jabłuszka! 🍎</p>
-        <div class="verse" id="verse"><span class="ph">… tutaj pojawi się piosenka …</span></div>
-        <div class="basket" id="pool">${shuffled.map(s=>`<button class="chip" data-i="${s.i}">${s.w}</button>`).join('')}</div>
-        <div class="feedback" id="fb"></div>
-        <div class="actions">${skipLink()}</div>`;
-      bindSkip(p);
-      p.querySelectorAll('#pool .chip').forEach(c=>c.onclick=()=>{
-        if(+c.dataset.i===pos){
-          if(pos===0) $('#verse').innerHTML='';
-          $('#verse').appendChild(el('span',{class:'w'},VERSE[pos])); c.classList.add('used'); tone(mtof([62,64,66,67,69,71,73,74,76][pos]),0,.3,'triangle',.2); pos++;
-          if(pos===VERSE.length){ $('#fb').className='feedback good'; $('#fb').textContent='To „Czerwone jabłuszko”! Piosenka odnaleziona! ⭐'; addStar(); jingle(); const t=setTimeout(next,2000); L.cleanup.push(()=>clearTimeout(t)); }
-        } else { c.classList.remove('wrong'); c.offsetHeight; c.classList.add('wrong'); oops(); }
+      const ROUNDS=4;
+      let round=0, player=null, ready=false, mode='yt', playing=false, frozen=false, done=false, curMove=0, freezeT, loadT;
+      const timers=[];
+      p.innerHTML=`<h3>💃 Śpiewamy i tańczymy „Kozę”!</h3>
+        <p class="story">Wstańcie z miejsc! Śpiewajcie razem z zespołem i tańczcie. Uwaga – co jakiś czas muzyka <b>ucichnie</b>, a wtedy zamieniacie się w <b>kamienne koziołki</b> z Ratusza i nie ruszacie się! 🗿</p>
+        <div class="row" style="align-items:flex-start;margin-top:14px">
+          <div class="col" style="flex:1.4">
+            <div class="video-wrap" id="vw"><div id="yt"></div>
+              <div class="video-msg hidden" id="vmsg"></div>
+              <div class="freeze-ov"><div><div style="font-size:5rem">🗿🐐</div><div class="cmd">ZAMRÓŹCIE SIĘ!</div><div class="sub">Jesteście kamiennymi koziołkami…</div></div></div>
+            </div>
+            <div class="round-dots" style="margin-top:14px" id="rd">${Array.from({length:ROUNDS},(_,k)=>`<span>${k+1}</span>`).join('')}</div>
+            <div class="actions" style="justify-content:center;margin-top:10px">
+              <button class="btn red" id="play">▶ Start – muzyka!</button>
+              <button class="btn ghost" id="frz">🗿 Kamienne koziołki!</button>
+            </div>
+            <label class="switch"><input type="checkbox" id="auto" checked> losowe zatrzymywanie muzyki</label>
+          </div>
+          <div class="col">
+            ${songHtml('song2')}
+            <div class="moves" id="moves">
+              <button class="move on" data-m="0"><span class="ico">🎤</span><span><b>Część 1 – śpiew:</b> stańcie w kole, śpiewajcie przyśpiewkę i pokazujcie gesty kozy 🤘🐐🙌</span></button>
+              <button class="move" data-m="1"><span class="ico">💃</span><span><b>Część 2 – polka:</b> wirujcie w parach lub w kole – raz w jedną, raz w drugą stronę, z przytupem!</span></button>
+              <button class="move" data-m="2"><span class="ico">🗿</span><span><b>Cisza:</b> stop – kamienne koziołki, ani drgnij!</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn green" id="sung">Zaśpiewaliśmy i zatańczyliśmy! 🎶</button>
+          <button class="btn ghost small" id="folkBtn">🎻 Muzyka zapasowa (bez filmu)</button>
+          <a class="btn ghost small" href="${YT_URL}" target="_blank" rel="noopener">↗ Film na YouTube</a>
+        </div>
+        ${teacherNote('Film: „Tańce Regionu Kozła – Koza” w wykonaniu zespołu z Dąbrówki Wielkopolskiej. Klasa śpiewa razem z zespołem i tańczy: najpierw przyśpiewka z gestami, potem polka w kole. Gdy włączone jest „losowe zatrzymywanie”, film sam pauzuje co kilka–kilkanaście sekund (4 rundy) – dzieci zamierają jak kamienne koziołki. Przycisk „🗿 Kamienne koziołki!” zatrzymuje muzykę ręcznie. Kafelki „Część 1 / Część 2” można klikać, by pokazać klasie aktualny ruch. Film wymaga internetu – jeśli się nie wczyta (np. gdy gra jest otwarta prosto z pliku na dysku), użyj „Muzyki zapasowej” albo otwórz film na YouTube w drugiej karcie.')}`;
+      const vw=$('#vw'), vmsg=$('#vmsg');
+      const moveBtns=[...p.querySelectorAll('#moves .move')];
+      function setMove(m){ moveBtns.forEach(b=>b.classList.toggle('on',+b.dataset.m===m)); }
+      moveBtns.forEach(b=>b.onclick=()=>{ const m=+b.dataset.m; if(m===2){ freeze(); return; } curMove=m; if(!frozen) setMove(m); tone(mtof(76),0,.12,'triangle',.15); });
+      function dots(){ document.querySelectorAll('#rd span').forEach((s,k)=>s.className=k<round?'ok':(k===round&&!done)?'on':''); }
+      dots();
+
+      // --- sterowanie muzyką (film YouTube albo melodia zapasowa) ---
+      function musicPlay(){
+        if(mode==='yt'){ if(player&&ready) player.playVideo(); else toast('⏳ Film jeszcze się wczytuje…'); }
+        else { if(!folk.on) folkStart(); onPlaying(); }
+      }
+      function musicPause(){
+        if(mode==='yt'){ if(player&&ready) player.pauseVideo(); }
+        else { folkStop(); onPaused(); }
+      }
+      function onPlaying(){ playing=true; $('#play').textContent='⏸ Pauza'; if(!frozen) setMove(curMove); scheduleFreeze(); }
+      function onPaused(){ playing=false; if(!frozen){ $('#play').textContent='▶ Graj dalej'; clearTimeout(freezeT); } }
+      function scheduleFreeze(){ clearTimeout(freezeT); if(!$('#auto').checked||done||frozen) return; freezeT=setTimeout(freeze, 7000+Math.random()*7000); }
+      function freeze(){
+        if(frozen) return;
+        frozen=true; clearTimeout(freezeT); musicPause();
+        vw.classList.add('freeze'); setMove(2); knock(0,500,.8);
+        $('#play').disabled=true; $('#frz').disabled=true;
+        timers.push(setTimeout(()=>{
+          frozen=false; vw.classList.remove('freeze'); $('#play').disabled=false; $('#frz').disabled=false;
+          if(!done){
+            round++; tone(mtof(84),0,.3,'triangle',.15);
+            if(round>=ROUNDS){ done=true; addStar(2); jingle(); confetti(80); toast('⭐⭐ Mistrzowie kamiennych koziołków!'); }
+            dots();
+          }
+          setMove(curMove); musicPlay();
+        }, 3000+Math.random()*1500));
+      }
+      function videoFail(){
+        if(mode!=='yt' || ready) return;
+        vmsg.className='video-msg';
+        vmsg.innerHTML=`<div><div class="big">📺</div><b>Film nie chce się wczytać</b><br><small>Brak internetu albo gra otwarta prosto z pliku na dysku.</small><br>
+          <button class="btn small" id="fb2">🎻 Włącz muzykę zapasową</button></div>`;
+        $('#fb2').onclick=()=>{ useFolk(); musicPlay(); };
+      }
+      function useFolk(){
+        if(mode==='folk') return;
+        mode='folk'; ready=false; clearTimeout(loadT);
+        if(player){ try{ player.destroy(); }catch(e){} player=null; }
+        vmsg.className='video-msg folk';
+        vmsg.innerHTML='<div><div class="big">🎻🐐</div><br><b>Gra muzyka zapasowa</b><br><small>skoczna ludowa melodia z burdonem dud (kozła)</small></div>';
+        $('#folkBtn').classList.add('hidden');
+      }
+
+      // --- film YouTube ---
+      loadYT().then(Y=>{
+        if(mode!=='yt' || !document.body.contains(vw)) return;
+        player=new Y.Player('yt',{videoId:YT_ID, playerVars:{rel:0, playsinline:1, modestbranding:1},
+          events:{
+            onReady:()=>{ ready=true; clearTimeout(loadT); },
+            onStateChange:e=>{ if(e.data===Y.PlayerState.PLAYING) onPlaying(); else if(e.data===Y.PlayerState.PAUSED || e.data===Y.PlayerState.ENDED) onPaused(); },
+            onError:()=>{ ready=false; videoFail(); }
+          }});
+      }).catch(videoFail);
+      loadT=setTimeout(videoFail, 10000);
+
+      $('#play').onclick=()=>{ ac(); playing ? musicPause() : musicPlay(); };
+      $('#frz').onclick=()=>{ ac(); freeze(); };
+      $('#auto').onchange=()=>{ if($('#auto').checked){ if(playing) scheduleFreeze(); } else clearTimeout(freezeT); };
+      $('#folkBtn').onclick=()=>{ ac(); if(mode==='yt'&&player&&ready) player.pauseVideo(); useFolk(); musicPlay(); };
+      $('#sung').onclick=()=>{ musicPause(); addStar(done?1:2); next(); };
+      L.cleanup.push(()=>{
+        timers.forEach(clearTimeout); clearTimeout(freezeT); clearTimeout(loadT); mode='off';
+        if(player){ try{ player.destroy(); }catch(e){} player=null; }
       });
-    },
-    // 3. śpiew
-    p=>{
-      let iv, on=false, k=0;
-      p.innerHTML=`<h3>🎤 Zaśpiewajmy razem!</h3>
-        <p class="story">Teraz najważniejsze – przywróćcie piosenkę śpiewem! Wyznaczajcie rytm <b>delikatnym klaśnięciem w uda</b>, a przy słowie <b style="color:var(--red2)">jabłuszko</b> zróbcie <b>lekki obrót</b>! 🔄</p>
-        <div class="clap" id="clap">👐</div>
-        <div class="lyrics"><span>Czerwone</span> <span class="apple-word" id="aw">jabłuszko</span><br>przekrojone na krzyż,<br>czemu ty, dziewczyno,<br>krzywo na mnie patrzysz?</div>
-        <div class="legend-box"><span>👐 = klaśnięcie w uda</span><span>🔄 = obrót</span></div>
-        <div class="actions" style="justify-content:center"><button class="btn red" id="beat">▶ Włącz rytm do śpiewu</button><button class="btn green" id="sung">Zaśpiewaliśmy! 🎶</button></div>
-        ${teacherNote('Śpiewamy całą piosenkę (wszystkie zwrotki, które dzieci znają) – na ekranie widoczna jest pierwsza zwrotka. Rytm „klaśnięć w uda” można włączyć jako pomoc. Bez fletów – skupiamy się na czystym śpiewie i radości.')}`;
-      $('#beat').onclick=()=>{
-        on=!on; $('#beat').textContent=on?'⏸ Zatrzymaj rytm':'▶ Włącz rytm do śpiewu';
-        if(on){ iv=setInterval(()=>{ knock(0,k%2?420:300,.6); const c=$('#clap'); c.classList.add('beat'); setTimeout(()=>c.classList.remove('beat'),120); if(k%8===0){ const a=$('#aw'); a.classList.remove('spin'); a.offsetHeight; a.classList.add('spin'); } k++; },560); }
-        else clearInterval(iv);
-      };
-      $('#sung').onclick=()=>{ clearInterval(iv); addStar(2); next(); };
-      L.cleanup.push(()=>clearInterval(iv));
     }
   ]
 };
@@ -965,7 +1025,7 @@ const L4 = {
         <h3>Dyplom Super-Detektywa<br>Poznańskiej Muzyki</h3>
         <p style="font-size:1.1rem;margin-top:10px">Niniejszym zaświadcza się, że drużyna</p>
         <div class="team-name">${escapeHtml(state.team)}</div>
-        <p style="font-size:1.1rem;line-height:1.5">uratowała zegar na poznańskim Ratuszu, przywróciła rytm koziołkom,<br>poznała folklor Wielkopolski i odnalazła piosenkę „Czerwone jabłuszko”.</p>
+        <p style="font-size:1.1rem;line-height:1.5">uratowała zegar na poznańskim Ratuszu, przywróciła rytm koziołkom,<br>poznała folklor Wielkopolski oraz zaśpiewała i zatańczyła „Kozę” z Regionu Kozła.</p>
         <p style="margin-top:10px;font-weight:800">⭐ Zdobyte gwiazdki: ${state.stars} &nbsp;·&nbsp; 📅 ${d}</p>
         <div class="seal"><div><div class="s-ico">🐐</div>PIECZĘĆ<br>SUPER-<br>DETEKTYWA</div></div>
       </div>
