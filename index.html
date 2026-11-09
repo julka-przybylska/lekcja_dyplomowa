@@ -252,36 +252,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 
 /* sing + dance: „Koza” */
 a.btn{text-decoration:none}
-.song{background:#f6ecd2;color:#3b2a14;border-radius:18px;padding:16px 20px;font:600 clamp(1.3rem,2.4vw,1.9rem) 'Fredoka';line-height:1.55;text-align:center;
-  box-shadow:inset 0 0 40px rgba(150,100,30,.25),0 10px 25px rgba(0,0,0,.3)}
-.song .ln{display:block;border-radius:10px;padding:0 .3em;transition:.25s}
-.song.learn .ln{opacity:.45}
-.song.learn .ln.on{opacity:1;background:#ffe08a;transform:scale(1.04)}
-.song.learn.all .ln{opacity:1}
-.song .g{color:#a1121a;white-space:nowrap}
-.song .g::after{content:" " attr(data-g);font-size:.75em}
-.legend-box{display:flex;gap:10px 18px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-weight:800;color:var(--muted)}
 .video-wrap{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 4px rgba(247,201,72,.4),var(--shadow)}
 .video-wrap iframe,.video-wrap #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;line-height:1.5;
-  background:linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b);font-size:1.1rem;z-index:2}
-.video-msg .btn{margin-top:12px}
-.video-msg .big{font-size:4.5rem;line-height:1}
-.video-msg.folk .big{animation:dance .45s ease-in-out infinite alternate;display:inline-block}
-.freeze-ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:3;
-  background:linear-gradient(135deg,rgba(75,85,99,.94),rgba(156,163,175,.94));opacity:0;pointer-events:none;transition:opacity .25s}
-.video-wrap.freeze .freeze-ov{opacity:1}
-.freeze-ov .cmd{font:700 clamp(2rem,4.5vw,3.4rem) 'Fredoka';text-shadow:0 4px 0 rgba(0,0,0,.25)}
-.freeze-ov .sub{font-weight:800;font-size:1.1rem}
-.moves{display:grid;gap:10px;margin-top:14px}
-.move{display:flex;gap:12px;align-items:center;text-align:left;padding:.7em 1em;border-radius:14px;background:rgba(255,255,255,.07);border:2px solid var(--glass-b);font-size:1.05rem;line-height:1.35;transition:.2s}
-.move .ico{font-size:2rem}
-.move b{color:var(--gold2)}
-.move.on{border-color:var(--gold);background:rgba(247,201,72,.16);transform:scale(1.02)}
-.move.on .ico{animation:dance .45s ease-in-out infinite alternate;display:inline-block}
-.switch{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-weight:700;color:var(--muted);cursor:pointer}
-.switch input{width:20px;height:20px;accent-color:var(--gold)}
-
+.video-link{text-align:center;margin-top:8px;font-size:.9rem}
+.video-link a{color:var(--muted)}
 /* reward */
 .reward{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,8,22,.82);backdrop-filter:blur(6px);animation:fadeIn .3s}
 .reward-card{text-align:center;padding:40px 46px;border-radius:30px;width:min(560px,92vw);
@@ -813,175 +787,45 @@ function quizStep(p, title, Q, onDone){
 }
 
 /* =========================================================
-   POZIOM 3 – Scena Koźlarzy: śpiew + taniec „Koza”
-   (film: „Tańce Regionu Kozła – Koza”, RZPiT im. Tomka Spychały
-    z Dąbrówki Wielkopolskiej, kanał Zbąszyńskie Centrum Kultury)
+   POZIOM 3 – Scena Koźlarzy: flażolety + film + taniec „Koza”
+   Filmy:
+   – „Nasza koza beczy” – Flażolet, łatwe muzykowanie 198 (Wojciech Wietrzyński)
+   – „Tańce Regionu Kozła – Koza” – RZPiT im. Tomka Spychały
+     z Dąbrówki Wielkopolskiej, kanał Zbąszyńskie Centrum Kultury
 ========================================================= */
-const YT_ID='JLywU0f-UO0';
-const YT_URL='https://www.youtube.com/watch?v='+YT_ID;
-// Tekst przyśpiewki w gwarze Regionu Kozła – w razie potrzeby popraw tutaj (zgodnie z nagraniem).
-const SONG=[
-  'Naszo <span class="g" data-g="🤘">kuoza</span> <span class="g" data-g="🐐">meczy</span>,',
-  'buo jum buolum <span class="g" data-g="🙌">plecy</span>!',
-  'Naszo <span class="g" data-g="🤘">kuoza</span> <span class="g" data-g="🐐">meczała</span>,',
-  'buo po <span class="g" data-g="🙌">plecach</span> duostała!'
-];
-const songHtml=(id,cls='')=>`<div class="song ${cls}" id="${id}">${SONG.map((l,k)=>`<span class="ln" data-k="${k}">${l}</span>`).join('')}</div>`;
-const GEST_LEGEND=`<div class="legend-box"><span>🤘 kuoza = rogi z palców nad głową</span><span>🐐 meczy = „meee!” i kiwnięcie głową</span><span>🙌 plecy = dłonie na plecy</span></div>`;
-let ytApi=null;
-function loadYT(){
-  if(ytApi) return ytApi;
-  ytApi=new Promise((res,rej)=>{
-    if(window.YT && YT.Player) return res(YT);
-    const prev=window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady=()=>{ prev&&prev(); res(YT); };
-    const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api';
-    s.onerror=()=>{ ytApi=null; rej(); };
-    document.head.appendChild(s);
-  });
-  return ytApi;
+const VID_FLUTE='bRsHlS-OBj4';
+const VID_KOZA='JLywU0f-UO0';
+const ytUrl=id=>'https://www.youtube.com/watch?v='+id;
+function videoBox(id, autoplay=false){
+  return `<div class="video-wrap"><iframe src="https://www.youtube.com/embed/${id}?rel=0&playsinline=1${autoplay?'&autoplay=1':''}" title="Film YouTube"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="video-link"><a href="${ytUrl(id)}" target="_blank" rel="noopener">↗ Film się nie wyświetla? Otwórz go na YouTube</a></div>`;
 }
 const L3 = {
   reward:'Scena znów tętni życiem! Zaśpiewaliście i zatańczyliście „Kozę” jak prawdziwi koźlarze. Do Dziennika trafia <b>Dzwoneczek kozy</b> 🔔. Została już tylko jedna tajemnica…',
   steps:[
-    // 1. nauka przyśpiewki – echo
+    // 1. flażolety – gramy razem z filmem
     p=>{
-      let line=-1;
-      p.innerHTML=`<div class="row" style="align-items:flex-start">
-        <div class="col">
-          <h3>🎤 Scena Koźlarzy</h3>
-          <p class="story">Mgła rozwiała się nad sceną, na której dawniej bawili się <b>koźlarze</b> – muzykanci grający na dudach zwanych <b>kozłem</b> 🐐. W <b>Regionie Kozła</b> (okolice Zbąszynia w Wielkopolsce) do dziś tańczy się wesoły taniec <b>„Koza”</b>, a tancerze śpiewają do niego zabawną przyśpiewkę.<br><br>
-          Najpierw nauczcie się słów! Nauczyciel śpiewa wers – wy powtarzacie jak <b>echo</b>, razem z gestami.</p>
-          ${GEST_LEGEND}
-        </div>
-        <div class="col">
-          ${songHtml('song','learn')}
-          <div class="feedback" id="fb"></div>
-          <div class="actions" style="justify-content:center;margin-top:10px"><button class="btn" id="ln">▶ Pierwszy wers</button><button class="btn green hidden" id="go">Na scenę – śpiewamy i tańczymy! ➜</button></div>
-        </div></div>
-        ${teacherNote('Przyśpiewka jest w gwarze Regionu Kozła („kuoza” = koza, „buo” = bo, „duostała” = dostała). Nauczyciel śpiewa wers, klasa powtarza z gestami. Przed lekcją warto odsłuchać film i w razie potrzeby poprawić tekst w pliku (stała SONG w kodzie gry).')}`;
-      const lines=[...p.querySelectorAll('#song .ln')];
-      $('#ln').onclick=()=>{
-        line++;
-        if(line<lines.length){
-          lines.forEach((l,k)=>l.classList.toggle('on',k===line));
-          tone(mtof([67,69,71,72][line]),0,.3,'triangle',.18);
-          $('#fb').className='feedback'; $('#fb').textContent=`Wers ${line+1} z ${lines.length}: śpiewa nauczyciel, potem cała klasa 🔁`;
-          $('#ln').textContent= line<lines.length-1 ? 'Następny wers ➜' : '🎶 Teraz całość razem!';
-        } else {
-          lines.forEach(l=>l.classList.remove('on')); $('#song').classList.add('all');
-          $('#fb').className='feedback good'; $('#fb').textContent='Przyśpiewka opanowana! ⭐';
-          addStar(); jingle(); $('#ln').classList.add('hidden'); $('#go').classList.remove('hidden');
-        }
-      };
-      $('#go').onclick=next;
-    },
-    // 2. śpiew + taniec do filmu, z „kamiennymi koziołkami”
-    p=>{
-      const ROUNDS=4;
-      let round=0, player=null, ready=false, mode='yt', playing=false, frozen=false, done=false, curMove=0, freezeT, loadT;
-      const timers=[];
-      p.innerHTML=`<h3>💃 Śpiewamy i tańczymy „Kozę”!</h3>
-        <p class="story">Wstańcie z miejsc! Śpiewajcie razem z zespołem i tańczcie. Uwaga – co jakiś czas muzyka <b>ucichnie</b>, a wtedy zamieniacie się w <b>kamienne koziołki</b> z Ratusza i nie ruszacie się! 🗿</p>
+      p.innerHTML=`<h3>🎶 Koźlarze wystawiają was na próbę!</h3>
+        <p class="story">Mgła rozwiała się nad sceną, na której dawniej bawili się <b>koźlarze</b> – muzykanci grający na dudach zwanych <b>kozłem</b> 🐐. W <b>Regionie Kozła</b> (okolice Zbąszynia) do dziś tańczy się wesoły taniec <b>„Koza”</b>. Ale zanim koźlarze was do niego zaproszą…</p>
         <div class="row" style="align-items:flex-start;margin-top:14px">
-          <div class="col" style="flex:1.4">
-            <div class="video-wrap" id="vw"><div id="yt"></div>
-              <div class="video-msg hidden" id="vmsg"></div>
-              <div class="freeze-ov"><div><div style="font-size:5rem">🗿🐐</div><div class="cmd">ZAMRÓŹCIE SIĘ!</div><div class="sub">Jesteście kamiennymi koziołkami…</div></div></div>
-            </div>
-            <div class="round-dots" style="margin-top:14px" id="rd">${Array.from({length:ROUNDS},(_,k)=>`<span>${k+1}</span>`).join('')}</div>
-            <div class="actions" style="justify-content:center;margin-top:10px">
-              <button class="btn red" id="play">▶ Start – muzyka!</button>
-              <button class="btn ghost" id="frz">🗿 Kamienne koziołki!</button>
-            </div>
-            <label class="switch"><input type="checkbox" id="auto" checked> losowe zatrzymywanie muzyki</label>
-          </div>
+          <div class="col" style="flex:1.5">${videoBox(VID_FLUTE)}</div>
           <div class="col">
-            ${songHtml('song2')}
-            <div class="moves" id="moves">
-              <button class="move on" data-m="0"><span class="ico">🎤</span><span><b>Część 1 – śpiew:</b> stańcie w kole, śpiewajcie przyśpiewkę i pokazujcie gesty kozy 🤘🐐🙌</span></button>
-              <button class="move" data-m="1"><span class="ico">💃</span><span><b>Część 2 – polka:</b> wirujcie w parach lub w kole – raz w jedną, raz w drugą stronę, z przytupem!</span></button>
-              <button class="move" data-m="2"><span class="ico">🗿</span><span><b>Cisza:</b> stop – kamienne koziołki, ani drgnij!</span></button>
-            </div>
-          </div>
-        </div>
-        <div class="actions">
-          <button class="btn green" id="sung">Zaśpiewaliśmy i zatańczyliśmy! 🎶</button>
-          <button class="btn ghost small" id="folkBtn">🎻 Muzyka zapasowa (bez filmu)</button>
-          <a class="btn ghost small" href="${YT_URL}" target="_blank" rel="noopener">↗ Film na YouTube</a>
-        </div>
-        ${teacherNote('Film: „Tańce Regionu Kozła – Koza” w wykonaniu zespołu z Dąbrówki Wielkopolskiej. Klasa śpiewa razem z zespołem i tańczy: najpierw przyśpiewka z gestami, potem polka w kole. Gdy włączone jest „losowe zatrzymywanie”, film sam pauzuje co kilka–kilkanaście sekund (4 rundy) – dzieci zamierają jak kamienne koziołki. Przycisk „🗿 Kamienne koziołki!” zatrzymuje muzykę ręcznie. Kafelki „Część 1 / Część 2” można klikać, by pokazać klasie aktualny ruch. Film wymaga internetu – jeśli się nie wczyta (np. gdy gra jest otwarta prosto z pliku na dysku), użyj „Muzyki zapasowej” albo otwórz film na YouTube w drugiej karcie.')}`;
-      const vw=$('#vw'), vmsg=$('#vmsg');
-      const moveBtns=[...p.querySelectorAll('#moves .move')];
-      function setMove(m){ moveBtns.forEach(b=>b.classList.toggle('on',+b.dataset.m===m)); }
-      moveBtns.forEach(b=>b.onclick=()=>{ const m=+b.dataset.m; if(m===2){ freeze(); return; } curMove=m; if(!frozen) setMove(m); tone(mtof(76),0,.12,'triangle',.15); });
-      function dots(){ document.querySelectorAll('#rd span').forEach((s,k)=>s.className=k<round?'ok':(k===round&&!done)?'on':''); }
-      dots();
-
-      // --- sterowanie muzyką (film YouTube albo melodia zapasowa) ---
-      function musicPlay(){
-        if(mode==='yt'){ if(player&&ready) player.playVideo(); else toast('⏳ Film jeszcze się wczytuje…'); }
-        else { if(!folk.on) folkStart(); onPlaying(); }
-      }
-      function musicPause(){
-        if(mode==='yt'){ if(player&&ready) player.pauseVideo(); }
-        else { folkStop(); onPaused(); }
-      }
-      function onPlaying(){ playing=true; $('#play').textContent='⏸ Pauza'; if(!frozen) setMove(curMove); scheduleFreeze(); }
-      function onPaused(){ playing=false; if(!frozen){ $('#play').textContent='▶ Graj dalej'; clearTimeout(freezeT); } }
-      function scheduleFreeze(){ clearTimeout(freezeT); if(!$('#auto').checked||done||frozen) return; freezeT=setTimeout(freeze, 7000+Math.random()*7000); }
-      function freeze(){
-        if(frozen) return;
-        frozen=true; clearTimeout(freezeT); musicPause();
-        vw.classList.add('freeze'); setMove(2); knock(0,500,.8);
-        $('#play').disabled=true; $('#frz').disabled=true;
-        timers.push(setTimeout(()=>{
-          frozen=false; vw.classList.remove('freeze'); $('#play').disabled=false; $('#frz').disabled=false;
-          if(!done){
-            round++; tone(mtof(84),0,.3,'triangle',.15);
-            if(round>=ROUNDS){ done=true; addStar(2); jingle(); confetti(80); toast('⭐⭐ Mistrzowie kamiennych koziołków!'); }
-            dots();
-          }
-          setMove(curMove); musicPlay();
-        }, 3000+Math.random()*1500));
-      }
-      function videoFail(){
-        if(mode!=='yt' || ready) return;
-        vmsg.className='video-msg';
-        vmsg.innerHTML=`<div><div class="big">📺</div><b>Film nie chce się wczytać</b><br><small>Brak internetu albo gra otwarta prosto z pliku na dysku.</small><br>
-          <button class="btn small" id="fb2">🎻 Włącz muzykę zapasową</button></div>`;
-        $('#fb2').onclick=()=>{ useFolk(); musicPlay(); };
-      }
-      function useFolk(){
-        if(mode==='folk') return;
-        mode='folk'; ready=false; clearTimeout(loadT);
-        if(player){ try{ player.destroy(); }catch(e){} player=null; }
-        vmsg.className='video-msg folk';
-        vmsg.innerHTML='<div><div class="big">🎻🐐</div><br><b>Gra muzyka zapasowa</b><br><small>skoczna ludowa melodia z burdonem dud (kozła)</small></div>';
-        $('#folkBtn').classList.add('hidden');
-      }
-
-      // --- film YouTube ---
-      loadYT().then(Y=>{
-        if(mode!=='yt' || !document.body.contains(vw)) return;
-        player=new Y.Player('yt',{videoId:YT_ID, playerVars:{rel:0, playsinline:1, modestbranding:1},
-          events:{
-            onReady:()=>{ ready=true; clearTimeout(loadT); },
-            onStateChange:e=>{ if(e.data===Y.PlayerState.PLAYING) onPlaying(); else if(e.data===Y.PlayerState.PAUSED || e.data===Y.PlayerState.ENDED) onPaused(); },
-            onError:()=>{ ready=false; videoFail(); }
-          }});
-      }).catch(videoFail);
-      loadT=setTimeout(videoFail, 10000);
-
-      $('#play').onclick=()=>{ ac(); playing ? musicPause() : musicPlay(); };
-      $('#frz').onclick=()=>{ ac(); freeze(); };
-      $('#auto').onchange=()=>{ if($('#auto').checked){ if(playing) scheduleFreeze(); } else clearTimeout(freezeT); };
-      $('#folkBtn').onclick=()=>{ ac(); if(mode==='yt'&&player&&ready) player.pauseVideo(); useFolk(); musicPlay(); };
-      $('#sung').onclick=()=>{ musicPause(); addStar(done?1:2); next(); };
-      L.cleanup.push(()=>{
-        timers.forEach(clearTimeout); clearTimeout(freezeT); clearTimeout(loadT); mode='off';
-        if(player){ try{ player.destroy(); }catch(e){} player=null; }
-      });
+            <div class="letter">📜 <b>Wiadomość od koźlarzy:</b><br><br>Słyszeliśmy, że umiecie zagrać <b>„Nasza koza beczy”</b> na <b>flażoletach</b>! Zagrajmy razem, aby przejść do następnego etapu! 🎵</div>
+            <p class="story" style="margin-top:16px">Przygotujcie flażolety, włączcie film ▶ i grajcie razem z nim.</p>
+            <div class="actions"><button class="btn green" id="go">Zagraliśmy! ➜</button></div>
+          </div></div>
+        ${teacherNote('Film: „Nasza koza beczy” – wersja 1, tempo 80 (kanał „Flażolet – łatwe muzykowanie”, W. Wietrzyński). Uczniowie grają razem z nagraniem; w razie potrzeby film można odtworzyć kilka razy.')}`;
+      $('#go').onclick=()=>{ addStar(); jingle(); next(); };
+    },
+    // 2. prawdziwa „Koza” – oglądamy i tańczymy, potem zaliczenie misji
+    p=>{
+      p.innerHTML=`<h3>📺 Prawdziwa „Koza” z Regionu Kozła</h3>
+        <p class="story">Brawo, muzykanci! Teraz zobaczcie, jak „Kozę” śpiewa i tańczy zespół z <b>Dąbrówki Wielkopolskiej</b>. Przyjrzyjcie się strojom, instrumentom (wypatrujcie <b>kozła</b> – wielkopolskich dud 🐐) i krokom tancerzy – a potem wstańcie i tańczcie razem z nimi!</p>
+        <div style="max-width:860px;margin:18px auto 0">${videoBox(VID_KOZA)}</div>
+        <div class="actions" style="justify-content:center"><button class="btn green" id="go">Zatańczyliśmy! 🎶</button></div>
+        ${teacherNote('Film „Tańce Regionu Kozła – Koza” oglądamy w całości. Warto zwrócić uwagę uczniów na dudy (kozioł) i skrzypce, stroje ludowe oraz dwie części tańca: przyśpiewkę i szybką polkę w kole. Przycisk „Zatańczyliśmy!” kończy poziom i zalicza misję na Scenie Koźlarzy.')}`;
+      $('#go').onclick=()=>{ addStar(2); next(); };
     }
   ]
 };
