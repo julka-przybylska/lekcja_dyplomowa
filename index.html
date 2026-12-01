@@ -254,8 +254,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 a.btn{text-decoration:none}
 .video-wrap{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 0 4px rgba(247,201,72,.4),var(--shadow)}
 .video-wrap iframe,.video-wrap #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-link{text-align:center;margin-top:8px;font-size:.9rem}
-.video-link a{color:var(--muted)}
+.video-link{text-align:center;margin-top:8px;font-size:.95rem}
+.video-link a{color:var(--gold2);font-weight:700}
 /* reward */
 .reward{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,8,22,.82);backdrop-filter:blur(6px);animation:fadeIn .3s}
 .reward-card{text-align:center;padding:40px 46px;border-radius:30px;width:min(560px,92vw);
@@ -718,12 +718,27 @@ const L1 = {
 };
 
 /* =========================================================
+   FILMY YOUTUBE
+   – „Nasza koza beczy” – Flażolet, łatwe muzykowanie 198 (Wojciech Wietrzyński)
+   – „Tańce Regionu Kozła – Koza” – RZPiT im. Tomka Spychały
+     z Dąbrówki Wielkopolskiej, kanał Zbąszyńskie Centrum Kultury
+========================================================= */
+const VID_FLUTE='bRsHlS-OBj4';
+const VID_KOZA='JLywU0f-UO0';
+const ytUrl=id=>'https://www.youtube.com/watch?v='+id;
+function videoBox(id, autoplay=false){
+  return `<div class="video-wrap"><iframe src="https://www.youtube.com/embed/${id}?rel=0&playsinline=1${autoplay?'&autoplay=1':''}" title="Film YouTube"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="video-link"><a href="${ytUrl(id)}" target="_blank" rel="noopener">↗ Otwórz utwór na YouTube (${ytUrl(id)})</a></div>`;
+}
+
+/* =========================================================
    POZIOM 2 – Stary Rynek
 ========================================================= */
 const L2 = {
   reward:'Na Starym Rynku znów słychać skoczną muzykę! Do Dziennika trafia <b>Zaczarowana nuta</b> 🎻.',
   steps:[
-    // 1. karty wiedzy
+    // 1. film + karty wiedzy
     p=>{
       const CARDS=[
         {ico:'🎻',t:'Muzykanci',b:'Na weselach, dożynkach i wiejskich zabawach grali muzykanci. Najważniejsze były <b>skrzypce</b> i wielkopolskie dudy, które nazywają się… <b>KOZIOŁ</b>! 🐐 Zupełnie jak nasze koziołki!'},
@@ -731,6 +746,7 @@ const L2 = {
         {ico:'👗',t:'Stroje',b:'Kobiety nosiły szerokie spódnice, haftowane fartuchy i chusty oraz <b>sznury czerwonych korali</b>. Na Starym Rynku stoi pomnik <b>Bamberki</b> – dziewczyny w stroju ludowym z dzbanami.'},
       ];
       p.innerHTML=`<h3>🎶 Skoczna melodia na Starym Rynku</h3>
+        <div style="max-width:740px;margin:14px auto 22px">${videoBox(VID_KOZA)}</div>
         <p class="story">Idziecie w głąb Starego Rynku… Słychać skrzypce i dudy! Trafiliście na <b>ludową potańcówkę</b>. Odkryjcie wszystkie 3 karty, żeby dowiedzieć się, jak dawniej bawiono się w Wielkopolsce.</p>
         <div class="cards">${CARDS.map((c,k)=>`<div class="flip" id="card${k}"><div class="flip-inner">
           <div class="face front"><div class="big">${c.ico}</div><p>${c.t}</p><small>kliknij, aby odkryć</small></div>
@@ -788,19 +804,7 @@ function quizStep(p, title, Q, onDone){
 
 /* =========================================================
    POZIOM 3 – Scena Koźlarzy: flażolety + film + taniec „Koza”
-   Filmy:
-   – „Nasza koza beczy” – Flażolet, łatwe muzykowanie 198 (Wojciech Wietrzyński)
-   – „Tańce Regionu Kozła – Koza” – RZPiT im. Tomka Spychały
-     z Dąbrówki Wielkopolskiej, kanał Zbąszyńskie Centrum Kultury
 ========================================================= */
-const VID_FLUTE='bRsHlS-OBj4';
-const VID_KOZA='JLywU0f-UO0';
-const ytUrl=id=>'https://www.youtube.com/watch?v='+id;
-function videoBox(id, autoplay=false){
-  return `<div class="video-wrap"><iframe src="https://www.youtube.com/embed/${id}?rel=0&playsinline=1${autoplay?'&autoplay=1':''}" title="Film YouTube"
-    allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="video-link"><a href="${ytUrl(id)}" target="_blank" rel="noopener">↗ Film się nie wyświetla? Otwórz go na YouTube</a></div>`;
-}
 const L3 = {
   reward:'Scena znów tętni życiem! Zaśpiewaliście i zatańczyliście „Kozę” jak prawdziwi koźlarze. Do Dziennika trafia <b>Dzwoneczek kozy</b> 🔔. Została już tylko jedna tajemnica…',
   steps:[
