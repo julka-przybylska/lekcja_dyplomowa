@@ -710,7 +710,8 @@ const L1 = {
           <div class="actions"><button class="btn green" id="fin">Odbierz nagrodę 🎁</button></div>
         </div></div>`;
       const gs=$('#gs'); let k=0;
-      const iv=setInterval(()=>{ knock(0,k%2?700:1100,.35); if(k%4===0){ gs.classList.remove('hit'); gs.offsetHeight; gs.classList.add('hit'); } k++; },500);
+      // krótkie tykanie (ok. 4 s), potem cisza – żeby dało się spokojnie przeczytać legendę
+      const iv=setInterval(()=>{ knock(0,k%2?700:1100,.35); if(k%4===0){ gs.classList.remove('hit'); gs.offsetHeight; gs.classList.add('hit'); } k++; if(k>=8) clearInterval(iv); },500);
       L.cleanup.push(()=>clearInterval(iv));
       $('#fin').onclick=next;
     }
@@ -725,11 +726,12 @@ const L1 = {
 ========================================================= */
 const VID_FLUTE='bRsHlS-OBj4';
 const VID_KOZA='JLywU0f-UO0';
+const VID_WIWAT='Vv14N0Y9Tm0'; // „Wiwat Bratu i Tej Pannie – impresja wielkopolska”, ZPiT PW
 const ytUrl=id=>'https://www.youtube.com/watch?v='+id;
 function videoBox(id, autoplay=false){
   return `<div class="video-wrap"><iframe src="https://www.youtube.com/embed/${id}?rel=0&playsinline=1${autoplay?'&autoplay=1':''}" title="Film YouTube"
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="video-link"><a href="${ytUrl(id)}" target="_blank" rel="noopener">↗ Otwórz utwór na YouTube (${ytUrl(id)})</a></div>`;
+    <div class="video-link"><a href="${ytUrl(id)}" target="_blank" rel="noopener">↗ Otwórz film na YouTube</a></div>`;
 }
 
 /* =========================================================
@@ -746,7 +748,10 @@ const L2 = {
         {ico:'👗',t:'Stroje',b:'Kobiety nosiły szerokie spódnice, haftowane fartuchy i chusty oraz <b>sznury czerwonych korali</b>. Na Starym Rynku stoi pomnik <b>Bamberki</b> – dziewczyny w stroju ludowym z dzbanami.'},
       ];
       p.innerHTML=`<h3>🎶 Skoczna melodia na Starym Rynku</h3>
-        <div style="max-width:740px;margin:14px auto 22px">${videoBox(VID_KOZA)}</div>
+        <div class="row" style="align-items:flex-start;margin:14px 0 22px">
+          <div class="col"><h4 style="font:600 1.15rem 'Fredoka';margin-bottom:8px;text-align:center">🐐 „Koza” – Region Kozła</h4>${videoBox(VID_KOZA)}</div>
+          <div class="col"><h4 style="font:600 1.15rem 'Fredoka';margin-bottom:8px;text-align:center">💃 Taniec „Wiwat”</h4>${videoBox(VID_WIWAT)}</div>
+        </div>
         <p class="story">Idziecie w głąb Starego Rynku… Słychać skrzypce i dudy! Trafiliście na <b>ludową potańcówkę</b>. Odkryjcie wszystkie 3 karty, żeby dowiedzieć się, jak dawniej bawiono się w Wielkopolsce.</p>
         <div class="cards">${CARDS.map((c,k)=>`<div class="flip" id="card${k}"><div class="flip-inner">
           <div class="face front"><div class="big">${c.ico}</div><p>${c.t}</p><small>kliknij, aby odkryć</small></div>
